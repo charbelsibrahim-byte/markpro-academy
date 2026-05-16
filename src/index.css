@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #F1F5F9; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+}
+
+@layer components {
+  .quiz-option {
+    width: 100%; text-align: left; padding: 13px 16px; border-radius: 8px;
+    border: 1.5px solid #E2E8F0; background: #FFFFFF; color: #0F172A;
+    cursor: pointer; transition: all 0.12s ease; font-size: 14px; line-height: 1.5;
+    font-family: 'Inter', sans-serif;
+  }
+  .quiz-option:hover:not(:disabled) { border-color: #2563EB; background: #EFF6FF; }
+  .quiz-option.correct { border-color: #059669; background: #ECFDF5; color: #065F46; }
+  .quiz-option.incorrect { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+  .quiz-option.reveal { border-color: #059669; background: #F0FDF4; }
+  .lesson-content { white-space: pre-line; line-height: 1.8; color: #334155; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeIn 0.25s ease-out; }
+  @keyframes xpFloat {
+    0% { opacity:0; transform:translateY(0) scale(0.9); }
+    40% { opacity:1; transform:translateY(-16px) scale(1.05); }
+    100% { opacity:0; transform:translateY(-48px) scale(1); }
+  }
+  .xp-float { animation: xpFloat 1.2s ease-out forwards; pointer-events:none; }
+  @keyframes toastIn { from { opacity:0; transform:translateX(110%); } to { opacity:1; transform:translateX(0); } }
+  @keyframes toastOut { from { opacity:1; transform:translateX(0); } to { opacity:0; transform:translateX(110%); } }
+  .toast-in { animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+  .toast-out { animation: toastOut 0.25s ease-in forwards; }
+  .desktop-nav { display: flex !important; }
+  .mobile-nav { display: none !important; }
+  @media (max-width: 768px) {
+    .desktop-nav { display: none !important; }
+    .mobile-nav { display: flex !important; }
+  }
+  @media print {
+    body * { visibility: hidden !important; }
+    #certificate-print, #certificate-print * { visibility: visible !important; }
+    #certificate-print { position:fixed!important; inset:0; width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; background:white!important; }
+  }
+}
